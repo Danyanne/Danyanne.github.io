@@ -12,9 +12,9 @@ title = "Daniel Ctvrtecka"
   linkedin = "https://linkedin.com/in/daniel-quarterdot"
   github = "https://github.com/Danyanne"
   substack = "" # Paste your Substack URL here, e.g. "https://danielctvrtecka.substack.com"
-  cvFile = "/cv.pdf"
+  cvFile = "cv.pdf"
   cvLabel = "Download CV"
-  photo = "/images/portrait.jpg"
+  photo = "images/portrait.jpg"
 
   [params.publication]
     title = "Flare heating of the chromosphere: Observations of flare continuum from GREGOR and IRIS"

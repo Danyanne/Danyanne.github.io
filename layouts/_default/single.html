@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="article">
   <header class="article-header">
-    <a class="back-link" href="{{ printf "/%s/" .Section | relURL }}">
+    <a class="back-link" href="{{ printf "%s/" .Section | relURL }}">
       ← Back to {{ .Section | title }}
     </a>
 
