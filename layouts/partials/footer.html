@@ -1,0 +1,24 @@
+<footer class="site-footer">
+  <div class="footer-left">
+    <span>© {{ now.Year }} {{ .Site.Params.name }}</span>
+    <span class="sep">·</span>
+    <span class="mono">{{ .Site.Params.location }}</span>
+  </div>
+  <div class="footer-right">
+    {{ with .Site.Params.linkedin }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    {{ end }}
+    {{ with .Site.Params.github }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    {{ end }}
+    {{ with .Site.Params.substack }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">Substack</a>
+    {{ end }}
+    {{ with .Site.Params.cvFile }}
+      <a href="{{ . | relURL }}" download="Daniel_Ctvrtecka_CV.pdf">CV</a>
+    {{ end }}
+    {{ with .Site.Params.email }}
+      <button type="button" class="text-btn copy-email" data-email="{{ . }}">Email</button>
+    {{ end }}
+  </div>
+</footer>

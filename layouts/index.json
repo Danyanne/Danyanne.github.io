@@ -1,0 +1,30 @@
+[
+  {{- $pages := where .Site.RegularPages "Draft" false -}}
+  {{- $count := 0 -}}
+  {{- range $pages -}}
+    {{- if gt $count 0 }},{{ end }}
+    {
+      "title": {{ .Title | jsonify }},
+      "url": {{ .RelPermalink | jsonify }},
+      "section": {{ .Section | jsonify }},
+      "date": {{ .Date.Format "2006-01-02" | jsonify }},
+      "summary": {{ (.Params.summary | default (.Summary | plainify | truncate 140)) | jsonify }},
+      "company": {{ (.Params.company | default "") | jsonify }},
+      "tags": {{ (.Params.tags | default (slice)) | jsonify }}
+    }
+    {{- $count = add $count 1 -}}
+  {{- end -}}
+  {{- range .Site.Data.substack -}}
+    {{- if gt $count 0 }},{{ end }}
+    {
+      "title": {{ .title | jsonify }},
+      "url": {{ .url | jsonify }},
+      "section": "blog",
+      "date": {{ .date | jsonify }},
+      "summary": {{ .summary | jsonify }},
+      "company": "Substack",
+      "tags": ["substack"]
+    }
+    {{- $count = add $count 1 -}}
+  {{- end -}}
+]

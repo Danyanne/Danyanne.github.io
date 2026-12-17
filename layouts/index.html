@@ -1,0 +1,175 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      {{ with .Site.Params.availability }}
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{ . }}</span>
+      </div>
+      {{ end }}
+
+      <h1 class="hero-title">{{ .Site.Params.name }}</h1>
+      {{ with .Site.Params.role }}
+      <p class="hero-subtitle">{{ . }}</p>
+      {{ end }}
+
+      <p class="hero-bio">{{ .Site.Params.bio }}</p>
+    </div>
+
+    {{ with .Site.Params.photo }}
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="{{ . | relURL }}" alt="{{ $.Site.Params.name }}" loading="eager">
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="hero-actions">
+    {{ with .Site.Params.cvFile }}
+    <a class="btn btn-primary" href="{{ . | relURL }}" download="Daniel_Ctvrtecka_CV.pdf">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+      <span>{{ $.Site.Params.cvLabel | default "Download CV" }}</span>
+    </a>
+    {{ end }}
+
+    {{ with .Site.Params.linkedin }}
+    <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+      <span>LinkedIn</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    {{ end }}
+
+    {{ with .Site.Params.github }}
+    <a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+      <span>GitHub</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    {{ end }}
+
+    {{ with .Site.Params.email }}
+    <button type="button" class="btn btn-ghost copy-email" data-email="{{ . }}">
+      <span>Copy email</span>
+    </button>
+    {{ end }}
+  </div>
+
+  <div class="manim-stage" aria-label="Fourier epicycles drawing Charles Bridge and the Royal Albert Hall">
+    <div class="manim-canvas-wrap">
+      <canvas data-manim="fourier-landmarks"></canvas>
+      <span class="manim-eq mono">z(t) = Σ cₙ e^{iωₙt}</span>
+    </div>
+    <div class="manim-bar">
+      <div class="manim-tabs" role="tablist" aria-label="Fourier silhouette">
+        <button type="button" class="manim-tab is-active" data-fourier-mode="both">Prague + London</button>
+        <button type="button" class="manim-tab" data-fourier-mode="rah">Royal Albert Hall</button>
+        <button type="button" class="manim-tab" data-fourier-mode="bridge">Charles Bridge</button>
+      </div>
+      <div class="manim-controls">
+        <button type="button" class="manim-tab" data-manim-replay>Replay</button>
+        <button type="button" class="manim-tab" data-manim-pause>Pause</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ $internships := where .Site.RegularPages "Section" "internships" }}
+{{ if $internships }}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Internships</h2>
+    <a class="section-more" href="{{ "/internships/" | relURL }}">All internships →</a>
+  </div>
+
+  <div class="entry-list">
+    {{ range first 4 $internships }}
+    <a class="entry-row" href="{{ .RelPermalink }}">
+      <div class="entry-main">
+        <span class="entry-title">{{ .Title }}</span>
+        {{ with .Params.company }}
+        <span class="entry-sub">{{ . }}</span>
+        {{ end }}
+      </div>
+      <div class="entry-meta mono">
+        {{ with .Params.period }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $posts := where .Site.RegularPages "Section" "blog" }}
+{{ $writing := slice }}
+{{ range $posts }}
+  {{ $writing = $writing | append (dict "title" .Title "url" .RelPermalink "summary" .Params.summary "date" (.Date.Format "2006-01-02") "dateLabel" (.Date.Format "Jan 2006") "external" false) }}
+{{ end }}
+{{ range .Site.Data.substack }}
+  {{ $d := time.AsTime .date }}
+  {{ $writing = $writing | append (dict "title" .title "url" .url "summary" .summary "date" .date "dateLabel" ($d.Format "Jan 2006") "external" true) }}
+{{ end }}
+{{ $writing = sort $writing "date" "desc" }}
+{{ if $writing }}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Writing</h2>
+    <a class="section-more" href="{{ "/blog/" | relURL }}">All posts →</a>
+  </div>
+
+  <div class="entry-list">
+    {{ range first 5 $writing }}
+    <a class="entry-row" href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      <div class="entry-main">
+        <span class="entry-title">
+          {{ .title }}{{ if .external }} <span class="ext-badge">Substack ↗</span>{{ end }}
+        </span>
+        {{ with .summary }}
+        <span class="entry-sub">{{ . }}</span>
+        {{ end }}
+      </div>
+      <div class="entry-meta mono">{{ .dateLabel }}</div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $projects := where .Site.RegularPages "Section" "projects" }}
+{{ if $projects }}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Projects</h2>
+    <a class="section-more" href="{{ "/projects/" | relURL }}">All projects →</a>
+  </div>
+
+  <div class="entry-list">
+    {{ range first 4 $projects }}
+    <a class="entry-row" href="{{ .RelPermalink }}">
+      <div class="entry-main">
+        <span class="entry-title">{{ .Title }}</span>
+        {{ with .Params.summary }}
+        <span class="entry-sub">{{ . }}</span>
+        {{ end }}
+      </div>
+      <div class="entry-meta mono">
+        {{ with .Params.period }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with .Site.Params.publication }}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Publication</h2>
+  </div>
+  <a class="pub-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+    <div class="pub-title">{{ .title }} <span class="arrow" aria-hidden="true">↗</span></div>
+    <div class="pub-authors">{{ .authors }}</div>
+    <div class="pub-venue mono">{{ .venue }}</div>
+  </a>
+</section>
+{{ end }}
+{{ end }}

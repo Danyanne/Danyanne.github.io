@@ -1,0 +1,13 @@
+# Hugo build outputs
+/public/
+/resources/
+.hugo_build.lock
+
+# Obsidian local workspace state (keep notes tracked, ignore local UI state)
+.obsidian/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

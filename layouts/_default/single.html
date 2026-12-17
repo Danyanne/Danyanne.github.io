@@ -1,0 +1,95 @@
+{{ define "main" }}
+<article class="article">
+  <header class="article-header">
+    <a class="back-link" href="{{ printf "/%s/" .Section | relURL }}">
+      ← Back to {{ .Section | title }}
+    </a>
+
+    <h1 class="article-title">{{ .Title }}</h1>
+
+    <div class="article-meta mono">
+      {{ if .Params.period }}
+        <span>{{ .Params.period }}</span>
+      {{ else }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+      {{ end }}
+      {{ with .Params.location }}
+        <span class="sep">·</span>
+        <span>{{ . }}</span>
+      {{ end }}
+    </div>
+
+    {{ if or (eq .Section "internships") (eq .Section "projects") }}
+    <div class="internship-meta-box">
+      {{ with .Params.company }}
+      <div>
+        <span class="meta-label">Institution</span>
+        <span class="meta-val">{{ . }}</span>
+      </div>
+      {{ end }}
+      {{ with .Params.context }}
+      <div>
+        <span class="meta-label">Context</span>
+        <span class="meta-val">{{ . }}</span>
+      </div>
+      {{ end }}
+      {{ with .Params.role }}
+      <div>
+        <span class="meta-label">Role</span>
+        <span class="meta-val">{{ . }}</span>
+      </div>
+      {{ end }}
+      {{ with .Params.period }}
+      <div>
+        <span class="meta-label">Period</span>
+        <span class="meta-val">{{ . }}</span>
+      </div>
+      {{ end }}
+      {{ with .Params.repo }}
+      <div>
+        <span class="meta-label">Code</span>
+        <span class="meta-val"><a class="meta-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+      </div>
+      {{ end }}
+      {{ with .Params.paper }}
+      <div>
+        <span class="meta-label">Paper</span>
+        <span class="meta-val"><a class="meta-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">DOI ↗</a></span>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ with .Params.tags }}
+    <div class="card-tags article-tags">
+      {{ range . }}<span class="mini-tag">{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="article-nav" aria-label="Adjacent articles">
+    <div class="article-nav-item">
+      {{ with .PrevInSection }}
+      <a href="{{ .RelPermalink }}">
+        <span class="nav-dir">← Older</span>
+        <span class="nav-name">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </div>
+    <div class="article-nav-item is-right">
+      {{ with .NextInSection }}
+      <a href="{{ .RelPermalink }}">
+        <span class="nav-dir">Newer →</span>
+        <span class="nav-name">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

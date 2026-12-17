@@ -1,0 +1,54 @@
+baseURL = "https://danyanne.github.io/"
+languageCode = "en-us"
+title = "Daniel Ctvrtecka"
+
+[params]
+  name = "Daniel Ctvrtecka"
+  role = "Physics & ML"
+  location = "London, UK · Prague, CZ"
+  tagline = "MSci Physics student at Imperial College London specialising at the intersection of Physical Sciences and Machine Learning."
+  bio = "I am third-year MSci Physics student at Imperial College London (Dean's List, top 10%). I am mainly interplay between physical sciences and machine learning."
+  email = "dan.ctvrta@email.cz"
+  linkedin = "https://linkedin.com/in/daniel-quarterdot"
+  github = "https://github.com/Danyanne"
+  substack = "" # Paste your Substack URL here, e.g. "https://danielctvrtecka.substack.com"
+  cvFile = "/cv.pdf"
+  cvLabel = "Download CV"
+  photo = "/images/portrait.jpg"
+
+  [params.publication]
+    title = "Flare heating of the chromosphere: Observations of flare continuum from GREGOR and IRIS"
+    authors = "M. García-Rivas, J. Kašparová, A. Berlicki, M. Švanda, J. Dudík, D. Ctvrtecka, et al."
+    venue = "Astronomy & Astrophysics, Vol. 690 (2024)"
+    url = "https://doi.org/10.1051/0004-6361/202451219"
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  # Uncomment sections below when ready to publish them:
+  # [[menu.main]]
+  #   name = "Internships"
+  #   url = "/internships/"
+  #   weight = 2
+  # [[menu.main]]
+  #   name = "Blog"
+  #   url = "/blog/"
+  #   weight = 3
+  # [[menu.main]]
+  #   name = "Projects"
+  #   url = "/projects/"
+  #   weight = 4
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = false
+    lineNos = false
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

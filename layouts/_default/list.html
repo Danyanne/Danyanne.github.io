@@ -1,0 +1,101 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="page-head-row">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ if and (eq .Section "blog") .Site.Params.substack }}
+    <a class="btn btn-secondary btn-sm" href="{{ .Site.Params.substack }}" target="_blank" rel="noopener noreferrer">
+      <span>Subscribe on Substack</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    {{ end }}
+  </div>
+  {{ with .Content }}
+  <div class="page-intro">{{ . }}</div>
+  {{ end }}
+</section>
+
+{{ if eq .Section "blog" }}
+  {{ $allTags := slice }}
+  {{ range .Pages }}
+    {{ range .Params.tags }}
+      {{ if not (in $allTags .) }}
+        {{ $allTags = $allTags | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if and .Site.Data.substack (not (in $allTags "substack")) }}
+    {{ $allTags = $allTags | append "substack" }}
+  {{ end }}
+
+  {{ if $allTags }}
+  <div class="tag-filter" id="tag-filter" role="tablist" aria-label="Filter posts by tag">
+    <button class="tag-pill is-active" type="button" data-tag="all">All</button>
+    {{ range sort $allTags }}
+    <button class="tag-pill" type="button" data-tag="{{ . | urlize }}">{{ . }}</button>
+    {{ end }}
+  </div>
+  {{ end }}
+{{ end }}
+
+{{ if or (eq .Section "internships") (eq .Section "projects") }}
+  <div class="internship-grid">
+    {{ range .Pages }}
+    <a class="internship-card" href="{{ .RelPermalink }}">
+      <div class="internship-top">
+        <span class="internship-company">
+          {{ if eq .Section "internships" }}
+            {{ .Params.company | default "Internship" }}
+          {{ else }}
+            {{ .Params.context | default "Project" }}
+          {{ end }}
+        </span>
+        <span class="mono internship-period">{{ .Params.period | default (.Date.Format "2006") }}</span>
+      </div>
+      <h2 class="internship-title">{{ .Title }}</h2>
+      {{ $loc := .Params.location }}
+      {{ with .Params.role }}
+      <p class="internship-role">{{ . }}{{ with $loc }} · {{ . }}{{ end }}</p>
+      {{ end }}
+      {{ with .Params.summary }}
+      <p class="internship-summary">{{ . }}</p>
+      {{ end }}
+      {{ with .Params.tags }}
+      <div class="card-tags">
+        {{ range . }}<span class="mini-tag">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </a>
+    {{ end }}
+  </div>
+{{ else }}
+  {{ $blogItems := slice }}
+  {{ range .Pages }}
+    {{ $tagSlugs := slice }}
+    {{ range .Params.tags }}{{ $tagSlugs = $tagSlugs | append (. | urlize) }}{{ end }}
+    {{ $blogItems = $blogItems | append (dict "title" .Title "url" .RelPermalink "summary" .Params.summary "date" (.Date.Format "2006-01-02") "dateLabel" (.Date.Format "Jan 02, 2006") "tags" (delimit $tagSlugs ",") "external" false) }}
+  {{ end }}
+  {{ if eq .Section "blog" }}
+    {{ range .Site.Data.substack }}
+      {{ $d := time.AsTime .date }}
+      {{ $blogItems = $blogItems | append (dict "title" .title "url" .url "summary" .summary "date" .date "dateLabel" ($d.Format "Jan 02, 2006") "tags" "substack" "external" true) }}
+    {{ end }}
+  {{ end }}
+  {{ $blogItems = sort $blogItems "date" "desc" }}
+
+  <div class="entry-list" id="post-list">
+    {{ range $blogItems }}
+    <a class="entry-row" href="{{ .url }}" data-tags="{{ .tags }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      <div class="entry-main">
+        <span class="entry-title">
+          {{ .title }}{{ if .external }} <span class="ext-badge">Substack ↗</span>{{ end }}
+        </span>
+        {{ with .summary }}
+        <span class="entry-sub">{{ . }}</span>
+        {{ end }}
+      </div>
+      <div class="entry-meta mono">{{ .dateLabel }}</div>
+    </a>
+    {{ end }}
+  </div>
+{{ end }}
+{{ end }}

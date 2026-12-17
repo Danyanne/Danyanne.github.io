@@ -1,0 +1,15 @@
+{{ $scene := .Get 0 | default "symbolic-fit" }}
+{{ $caption := .Get 1 | default "Symbolic surrogate convergence with asymptotic constraints" }}
+<figure class="manim-stage manim-article-figure">
+  <div class="manim-canvas-wrap">
+    <canvas data-manim="{{ $scene }}"></canvas>
+    <span class="manim-eq mono" data-manim-eq>f̂(x) → f(x)</span>
+  </div>
+  <div class="manim-bar">
+    <span class="manim-caption mono">{{ $caption }}</span>
+    <div class="manim-controls">
+      <button type="button" class="manim-tab" data-manim-replay>Replay</button>
+      <button type="button" class="manim-tab" data-manim-pause>Pause</button>
+    </div>
+  </div>
+</figure>
