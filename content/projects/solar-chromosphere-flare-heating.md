@@ -1,5 +1,7 @@
 ---
-draft: true
+build:
+  render: never
+  list: always
 title: "Solar Chromosphere Flare Heating & Plasma Temperature"
 date: 2024-10-01
 context: "Publication · Astronomy & Astrophysics, Vol. 690"

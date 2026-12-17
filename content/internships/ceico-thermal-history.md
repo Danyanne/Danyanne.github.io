@@ -1,5 +1,7 @@
 ---
-draft: true
+build:
+  render: never
+  list: always
 title: "Simulating the Thermal History of the Universe"
 date: 2024-06-01
 company: "Czech Academy of Sciences · Institute of Physics & CEICO"

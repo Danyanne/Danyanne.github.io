@@ -2,6 +2,7 @@
   {{- $pages := where .Site.RegularPages "Draft" false -}}
   {{- $count := 0 -}}
   {{- range $pages -}}
+    {{- if .RelPermalink -}}
     {{- if gt $count 0 }},{{ end }}
     {
       "title": {{ .Title | jsonify }},
@@ -13,6 +14,7 @@
       "tags": {{ (.Params.tags | default (slice)) | jsonify }}
     }
     {{- $count = add $count 1 -}}
+    {{- end -}}
   {{- end -}}
   {{- range .Site.Data.substack -}}
     {{- if gt $count 0 }},{{ end }}

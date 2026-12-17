@@ -1,5 +1,7 @@
 ---
-draft: true
+build:
+  render: never
+  list: always
 title: "Symbolic Surrogates for Iterative Numerical Solvers"
 date: 2025-09-15
 company: "University of Oxford, Denys Wilkinson Laboratory"

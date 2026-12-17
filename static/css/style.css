@@ -534,6 +534,14 @@ a {
   background: var(--bg-subtle);
 }
 
+.entry-row.is-static {
+  cursor: default;
+}
+
+.entry-row.is-static:hover {
+  background: transparent;
+}
+
 .entry-main {
   display: flex;
   flex-direction: column;

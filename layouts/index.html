@@ -78,12 +78,18 @@
 <section class="section">
   <div class="section-head">
     <h2 class="section-title">Internships</h2>
-    <a class="section-more" href="{{ "internships/" | relURL }}">All internships →</a>
+    {{ with .Site.GetPage "/internships" }}
+    <a class="section-more" href="{{ .RelPermalink }}">All internships →</a>
+    {{ end }}
   </div>
 
   <div class="entry-list">
     {{ range first 4 $internships }}
+    {{ if .RelPermalink }}
     <a class="entry-row" href="{{ .RelPermalink }}">
+    {{ else }}
+    <div class="entry-row is-static">
+    {{ end }}
       <div class="entry-main">
         <span class="entry-title">{{ .Title }}</span>
         {{ with .Params.company }}
@@ -93,7 +99,7 @@
       <div class="entry-meta mono">
         {{ with .Params.period }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}
       </div>
-    </a>
+    {{ if .RelPermalink }}</a>{{ else }}</div>{{ end }}
     {{ end }}
   </div>
 </section>
@@ -139,12 +145,18 @@
 <section class="section">
   <div class="section-head">
     <h2 class="section-title">Projects</h2>
-    <a class="section-more" href="{{ "projects/" | relURL }}">All projects →</a>
+    {{ with .Site.GetPage "/projects" }}
+    <a class="section-more" href="{{ .RelPermalink }}">All projects →</a>
+    {{ end }}
   </div>
 
   <div class="entry-list">
     {{ range first 4 $projects }}
+    {{ if .RelPermalink }}
     <a class="entry-row" href="{{ .RelPermalink }}">
+    {{ else }}
+    <div class="entry-row is-static">
+    {{ end }}
       <div class="entry-main">
         <span class="entry-title">{{ .Title }}</span>
         {{ with .Params.summary }}
@@ -154,7 +166,7 @@
       <div class="entry-meta mono">
         {{ with .Params.period }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}
       </div>
-    </a>
+    {{ if .RelPermalink }}</a>{{ else }}</div>{{ end }}
     {{ end }}
   </div>
 </section>

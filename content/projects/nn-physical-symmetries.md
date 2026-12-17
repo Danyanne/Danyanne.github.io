@@ -1,5 +1,7 @@
 ---
-draft: true
+build:
+  render: never
+  list: always
 title: "How Neural Networks Encode Physical Symmetries"
 date: 2025-07-15
 context: "Imperial College London · Summer Project"

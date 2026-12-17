@@ -1,5 +1,7 @@
 ---
-draft: true
+build:
+  render: never
+  list: always
 title: "Wide-Range Spectrometer Pipeline & Solar Flare Campaign"
 date: 2024-05-01
 company: "Czech Academy of Sciences · Institute of Astronomy"
